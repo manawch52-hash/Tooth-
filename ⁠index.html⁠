@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health & Dental Care - ดูแลสุขภาพช่องปากเบื้องต้น</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6366f1; /* สีม่วงอินดิโก้ */
+            --secondary-color: #3b82f6; /* สีฟ้า */
+            --bg-gradient: linear-gradient(135deg, #f3e8ff 0%, #dbeafe 100%);
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #4f46e5;
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #64748b;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.1), 0 8px 10px -6px rgba(59, 130, 246, 0.1);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            color: #334155;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #475569;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        /* ส่วนจำลองกล้องและ 3D */
+        .camera-box, .model-3d-box {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .teeth-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tooth-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #334155;
+            transition: 0.2s;
+        }
+
+        .tooth-btn.selected {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .result-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .step-list {
+            padding-left: 20px;
+            line-height: 1.8;
+            color: #334155;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🦷 Health & Dental Care</h1>
+        <p>ระบบประเมินสุขภาพช่องปากและดูแลฟันเบื้องต้น</p>
+    </header>
+
+    <!-- หน้าที่ 1: ประวัติและอาหารที่รับประทาน -->
+    <section class="section-card">
+        <h2>📋 1. ข้อมูลพื้นฐานและประวัติสุขภาพ</h2>
+        <div class="form-group">
+            <label>ชื่อ - นามสกุล</label>
+            <input type="text" id="userName" placeholder="กรอกชื่อของคุณ">
+        </div>
+        <div class="form-group">
+            <label>ประวัติสุขภาพ (โรคประจำตัว / การแพ้ยา)</label>
+            <textarea rows="2" placeholder="เช่น ไม่มี, หรือโรคประจำตัว..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>อาหารที่รับประทานล่าสุด</label>
+            <input type="text" placeholder="เช่น ข้าวมันไก่, ชานมไข่มุก, ลูกอม">
+        </div>
+        <button onclick="alert('บันทึกข้อมูลเรียบร้อย!')">บันทึกข้อมูล</button>
+    </section>
+
+    <!-- หน้าที่ 2: ตรวจฟันผุด้วยกล้อง -->
+    <section class="section-card">
+        <h2>📷 2. ตรวจความเสี่ยงฟันผุด้วยกล้องอัจฉริยะ</h2>
+        <div class="camera-box">
+            <p>📸 [ จำลองหน้าจอแสดงผลจากกล้องตรวจช่องปาก ]</p>
+            <p style="font-size: 0.85rem; margin-top: 5px;">ระบบจะทำการสแกนคราบพลัคและจุดด่างขาวบนผิวฟัน</p>
+        </div>
+        <button onclick="checkCavityRisk()">เริ่มประเมินความเสี่ยงฟันผุ</button>
+        <div id="cavityResult" class="result-box">
+            <strong>ผลการประเมิน:</strong> <span id="riskText">มีความเสี่ยงปานกลาง พบคาบสะสมบริเวณฟันกราม</span>
+        </div>
+    </section>
+
+    <!-- หน้าที่ 3: โมเดล 3 มิติเลือกซี่ฟันที่เสียว -->
+    <section class="section-card">
+        <h2>🦷 3. จำลองโมเดลฟัน (เลือกซี่ที่เสียว)</h2>
+        <div class="model-3d-box">
+            <p>🧊 [ จำลองโมเดล 3 มิติรูปฟัน ]</p>
+            <p style="font-size: 0.85rem; margin-top: 5px;">คลิกเลือกซี่ฟันที่คุณรู้สึกผิดปกติหรือเสียวฟันด้านล่างนี้</p>
+        </div>
+        
+        <label>เลือกตำแหน่งซี่ฟัน:</label>
+        <div class="teeth-grid">
+            <button class="tooth-btn" onclick="selectTooth(this, 'ฟันกรามบนซ้าย')">กรามบนซ้าย</button>
+            <button class="tooth-btn" onclick="selectTooth(this, 'ฟันหน้าบน')">ฟันหน้าบน</button>
+            <button class="tooth-btn" onclick="selectTooth(this, 'ฟันกรามบนขวา')">กรามบนขวา</button>
+            <button class="tooth-btn" onclick="selectTooth(this, 'ฟันกรามล่างซ้าย')">กรามล่างซ้าย</button>
+        </div>
+
+        <div class="form-group">
+            <label>ลักษณะอาการที่เป็น:</label>
+            <input type="text" id="sympDetail" placeholder="เช่น เสียวเวลาทานของเย็น, เจ็บแปล๊บๆ">
+        </div>
+        <button onclick="showCareAdvice()">รับคำแนะนำการดูแลเบื้องต้น</button>
+
+        <div id="careResult" class="result-box">
+            <strong>💡 วิธีการดูแลเบื้องต้น:</strong>
+            <p id="careText" style="margin-top: 5px; font-size: 0.95rem;"></p>
+        </div>
+    </section>
+
+    <!-- หน้าที่ 4: วิธีการแปรงฟันที่ถูกวิธี -->
+    <section class="section-card">
+        <h2>✨ 4. วิธีการแปรงฟันที่ถูกวิธี (Bass Technique)</h2>
+        <ul class="step-list">
+            <li><strong>มุมแปรง:</strong> วางขนแปรงเอียงทำมุม 45 องศากับขอบเหงือก</li>
+            <li><strong>การขยับ:</strong> ขยับแปรงเบาๆ หน้าหลังในแนวราบเป็นวงกลมสั้นๆ (ห้ามถูแรงในแนวนอน)</li>
+            <li><strong>ด้านบดเคี้ยว:</strong> ถูไปมาเบาๆ บริเวณด้านบนของฟันกราม</li>
+            <li><strong>ด้านในของฟันหน้า:</strong> ใช้หัวแปรงตั้งขึ้นแล้วปัดออกเบาๆ</li>
+            <li><strong>ระยะเวลา:</strong> แปรงให้ครบทุกซี่อย่างน้อย 2 นาที เป็นประจำเช้า-เย็น</li>
+        </ul>
+    </section>
+
+    <!-- หน้าที่ 5: ค้นหาคลินิกใกล้เคียง -->
+    <section class="section-card">
+        <h2>📍 5. ค้นหาคลินิกทันตกรรมใกล้เคียง</h2>
+        <div class="form-group">
+            <label>กรอกที่อยู่ / เขต / จังหวัดของคุณ</label>
+            <input type="text" id="userLocation" placeholder="เช่น ถนนสุขุมวิท, แขวงคลองเตย กรุงเทพฯ">
+        </div>
+        <button onclick="searchClinic()">ค้นหาคลินิกใน Google Maps</button>
+        <div id="clinicResult" class="result-box">
+            <strong>คลินิกแนะนำในบริเวณใกล้เคียง:</strong>
+            <p style="margin-top: 5px; font-size: 0.95rem;" id="clinicListText">- กำลังแสดงผลคลินิกในละแวกที่คุณระบุ...</p>
+        </div>
+    </section>
+</div>
+
+<script>
+    // ฟังก์ชันจำลองตรวจฟันผุ
+    function checkCavityRisk() {
+        const resultDiv = document.getElementById('cavityResult');
+        resultDiv.style.display = 'block';
+    }
+
+    // ฟังก์ชันเลือกซี่ฟัน 3D
+    let selectedToothName = '';
+    function selectTooth(btn, toothName) {
+        document.querySelectorAll('.tooth-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedToothName = toothName;
+    }
+
+    // ฟังก์ชันแสดงคำแนะนำเบื้องต้น
+    function showCareAdvice() {
+        const careDiv = document.getElementById('careResult');
+        const careText = document.getElementById('careText');
+        const symptom = document.getElementById('sympDetail').value;
+
+        if(!selectedToothName) {
+            alert('กรุณาเลือกซี่ฟันในโมเดลก่อนครับ');
+            return;
+        }
+
+        careDiv.style.display = 'block';
+        careText.innerHTML = `บริเวณ <b>${selectedToothName}</b> ที่มีอาการ "${symptom || 'เสียวฟัน'}" เบื้องต้นแนะนำให้ใช้อยาสีฟันสูตรลดอาการเสียวฟัน หลีกเลี่ยงอาหารจัดและเย็นจัด และควรไปพบทันตแพทย์เพื่อตรวจเช็กเนื้อฟันอย่างละเอียด`;
+    }
+
+    // ฟังก์ชันค้นหาคลินิก
+    function searchClinic() {
+        const locationInput = document.getElementById('userLocation').value;
+        const clinicDiv = document.getElementById('clinicResult');
+        const clinicListText = document.getElementById('clinicListText');
+
+        if(!locationInput) {
+            alert('กรุณากรอกที่อยู่ของคุณก่อนค้นหา');
+            return;
+        }
+
+        clinicDiv.style.display = 'block';
+        clinicListText.innerHTML = `ผลการค้นหาใกล้ <b>${locationInput}</b>:<br>
+        1. คลินิกทันตกรรมสไมล์พลัส (เปิดทำการ - ห่างออกไป 1.2 กม.)<br>
+        2. เดนทัล คลินิก (เปิดทำการ - ห่างออกไป 2.5 กม.)<br>
+        <a href="https://www.google.com/maps/search/คลินิกทันตกรรม+${encodeURIComponent(locationInput)}" target="_blank" style="color: var(--primary-color); display:inline-block; margin-top:8px;">👉 ดูเส้นทางทั้งหมดใน Google Maps</a>`;
+    }
+</script>
+
+</body>
+</html>
